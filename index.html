@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starshot - Unity editor tools</title>
+<meta name="description" content="Starshot makes small, sharp editor tools for Unity 2D workflows. Sprite Import Rules turns sprite import settings into folder rules.">
+<style>
+  :root {
+    --bg: #14161c;
+    --panel: #1a1d24;
+    --line: #2e3342;
+    --text: #eceff4;
+    --muted: #9198a4;
+    --accent: #78b4ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 36px 0 0;
+  }
+  header img {
+    width: 44px;
+    height: 44px;
+    image-rendering: pixelated;
+    border-radius: 8px;
+  }
+  header .name {
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: .2px;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    letter-spacing: -.5px;
+    margin: 56px 0 18px;
+    font-weight: 700;
+  }
+  h1 span { color: var(--accent); }
+  .lede {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 0 8px;
+  }
+  .rule {
+    height: 3px;
+    width: 96px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 34px 0 0;
+  }
+  h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+    font-weight: 700;
+    margin: 64px 0 18px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px 30px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 22px; }
+  .card .sub { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .card ul { margin: 0 0 24px; padding-left: 20px; color: var(--muted); }
+  .card li { margin: 7px 0; }
+  .card li strong { color: var(--text); font-weight: 600; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #0c1119;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .note {
+    display: inline-block;
+    margin-left: 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  p { margin: 0 0 16px; }
+  a { color: var(--accent); }
+  .contact {
+    border-top: 1px solid var(--line);
+    margin-top: 64px;
+    padding: 28px 0 60px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .contact strong { color: var(--text); }
+  code {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 14px;
+    background: #22262f;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--text);
+  }
+  @media (max-width: 560px) {
+    h1 { font-size: 30px; margin-top: 40px; }
+    .note { display: block; margin: 14px 0 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="data:image/png;base64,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" alt="Starshot">
+    <div class="name">Starshot</div>
+  </header>
+
+  <h1>Small, sharp <span>editor tools</span> for Unity 2D workflows.</h1>
+  <p class="lede">
+    We build narrow tools that fix one specific, annoying part of making a 2D game -
+    and test them against the oldest Unity version we claim to support, not only the newest.
+  </p>
+  <div class="rule"></div>
+
+  <h2>Tools</h2>
+
+  <div class="card">
+    <h3>Sprite Import Rules</h3>
+    <p class="sub">Folder rules for sprite import settings - Unity 2022.3 and newer, including Unity 6.</p>
+    <ul>
+      <li>Map a path pattern to <strong>pixels per unit, pivot, filter, compression, mesh type, max size</strong>.</li>
+      <li><strong>Dry run</strong> shows the exact field-by-field diff before anything is written.</li>
+      <li>Layered rules: a broad rule for the project, narrow overrides for pixel art.</li>
+      <li>Opt-in <strong>import hook</strong> keeps new art correct as it arrives.</li>
+      <li>Never touches sprite slicing. No DLLs, full C# source, editor-only.</li>
+    </ul>
+    <a class="btn" href="mailto:vaughnkaeltan1@gmail.com?subject=Sprite%20Import%20Rules">Ask about it</a>
+    <span class="note">Store listing in review.</span>
+  </div>
+
+  <h2>Contact</h2>
+  <p>
+    Questions, bug reports, refunds or feature requests:
+    <strong><a href="mailto:vaughnkaeltan1@gmail.com">vaughnkaeltan1@gmail.com</a></strong>
+  </p>
+  <p>
+    We answer support mail directly. Please include your Unity version and the rule
+    patterns involved - those two things resolve most reports in one reply.
+  </p>
+
+  <div class="contact">
+    <p>Starshot - independent Unity editor tooling. Built in the Philippines.</p>
+    <p>&copy; 2026 Starshot.</p>
+  </div>
+
+</div>
+</body>
+</html>
